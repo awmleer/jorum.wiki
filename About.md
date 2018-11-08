@@ -1,3 +1,5 @@
+# 它是什么？为什么我要用它？
+
 ## react应用的分层
 
 对于一个react SPA来说，可以粗略地分为三层
@@ -10,7 +12,7 @@ jorum所做的事情是提供一套model的层的解决方案，因此，下面�
 
 为了便于理解，让我们假设我们正在开发一个简易的论坛应用。
 
-## 全局状态？共享状态？
+## 全局状态？局部状态？
 
 在dva中，model是全局的，这意味着，假如我们有一个帖子列表页面`PostListPage`，那么按照dva的设计思路，我们应该把`posts`数组放在namespace为`post`的model中：
 
@@ -105,12 +107,20 @@ export class PostBloc extends Bloc {
   post$ = new BehaviorSubject(null)
   replies$ = new BehaviorSubject([])
   
-  repliesFiltered$ = this.post$.flatMap(post => (
-    this.replies$.pipe(map(replies => {
-      replies.filter(reply => reply.user.id === post.user.id)
-    }))
-  ))
+  //TODO 需要验证
+  repliesFiltered$ = this.post$.pipe(
+    switchMap(post => (
+      this.replies$.pipe(
+        map(replies => {
+          replies.filter(reply => reply.user.id === post.user.id)
+        })
+      )
+    ))
+  )
 }
 ```
 
 我们基于`post$`和`replies$`，创造出了一个新的observable。得益于rx.js的特性，`repliesFiltered$`已经完美满足了上面提到的三个特性，我们完全不需要自己实现多余的逻辑。
+
+和`repliesFiltered$`数据生成相关的逻辑被完全的包括在了`repliesFiltered$`这条语句中，也就是说，我们只需要关心：**如何通过它的依赖数据产生这个衍生数据**，而完全不需要关心这些依赖数据何时发生了变更，发生了什么样的变更。
+
