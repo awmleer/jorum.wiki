@@ -37,7 +37,7 @@ render props是React中的一个非常美妙的特性，但是过量的使用，
 
 层层的缩进构成了一个大大的“>”，在实际项目中，如此复杂的嵌套不仅仅不便于阅读，也难以维护。
 
-不过，在`0.4`版本中，我们加入了`useBloc`和`useObservable`这两个hook，可以很好的解决嵌套地狱问题。
+不过，在`0.4`版本中，我们加入了`useBloc`和`useStream`这两个hook，可以很好的解决嵌套地狱问题。
 
 ## 闭包局限性
 
@@ -83,4 +83,4 @@ export class Post extends React.Component {
 
 可以发现，我们无法在`reply`方法中，非常自然的拿到`postBloc`实例。
 
-好在我们可以在未来使用`useBloc`和`useObservable`hook解决这个问题。
+好在我们可以在未来使用`useBloc`和`useStream`hook解决这个问题。
